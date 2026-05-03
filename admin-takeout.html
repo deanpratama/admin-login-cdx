@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takeout Pekerja - CDX Express</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --sidebar-bg:#051226; --header-bg:#051226; --main-bg:#0b1e3b; --primary-blue:#1e5799; --text-white:#ffffff; --input-bg:#ffffff; --border-color:#1e5799; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background:var(--main-bg); color:var(--text-white); display:flex; height:100vh; overflow:hidden; }
+        .sidebar { width:250px; background:var(--sidebar-bg); display:flex; flex-direction:column; border-right:1px solid rgba(255,255,255,0.1); }
+        .sidebar-header { padding:20px; font-size:20px; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .sidebar-header span { color:#ff6600; }
+        .menu-category { padding:15px 20px 5px; font-size:12px; text-transform:uppercase; color:rgba(255,255,255,0.5); font-weight:bold; }
+        .menu-item { padding:12px 20px; color:var(--text-white); text-decoration:none; display:block; transition:0.2s; font-size:14px; border-left:3px solid transparent; }
+        .menu-item:hover, .menu-item.active { background:rgba(255,255,255,0.05); border-left-color:var(--primary-blue); }
+        .logout-btn { margin-top:auto; background:#d32f2f; color:white; text-align:center; padding:10px; text-decoration:none; font-weight:bold; }
+        .main-content { flex:1; display:flex; flex-direction:column; }
+        .top-header { height:70px; background:var(--header-bg); display:flex; justify-content:space-between; align-items:center; padding:0 30px; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .header-links a { color:rgba(255,255,255,0.7); text-decoration:none; margin-right:20px; font-weight:500; }
+        .header-links a.active { color:white; font-weight:bold; }
+        .header-icons { display:flex; align-items:center; gap:20px; }
+        .header-icons i { font-size:20px; cursor:pointer; }
+        .user-avatar { width:40px; height:40px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; justify-content:center; align-items:center; }
+        .dashboard-body { padding:30px; overflow-y:auto; flex:1; }
+        .page-title { text-align:center; margin-bottom:10px; font-size:24px; }
+        .page-desc { text-align:center; color:rgba(255,255,255,0.7); margin-bottom:30px; font-size:14px; }
+        .form-container { max-width:600px; margin:0 auto; }
+        .form-group { margin-bottom:20px; }
+        .form-group label { display:block; margin-bottom:8px; font-size:14px; font-weight:500; }
+        .form-control { width:100%; padding:12px 15px; border-radius:8px; border:1px solid var(--border-color); background:var(--input-bg); color:#333; font-size:14px; outline:none; }
+        .btn-action { display:block; width:100%; max-width:200px; margin:30px auto 0; padding:12px; background:var(--primary-blue); color:white; border:none; border-radius:25px; font-size:16px; font-weight:bold; cursor:pointer; transition:0.3s; box-shadow:0 4px 10px rgba(30,87,153,0.4); }
+        .btn-action:hover { background:#164580; transform:translateY(-2px); }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">CDX <span>EXPRESS</span></div>
+        <div class="menu-category">Manajemen</div>
+        <a href="admin-verifikasi-id.html" class="menu-item">Verifikasi ID Pekerja</a>
+        <a href="admin-kebutuhan-plan.html" class="menu-item">Plan Actual</a>
+        <a href="admin-pekerja-vendor.html" class="menu-item">Pekerja Vendor</a>
+        <a href="admin-buffer.html" class="menu-item">Buffer Pekerja Vendor</a>
+        <a href="admin-takeout.html" class="menu-item active">Take Out Pekerja</a>
+        <a href="admin-nonaktifkan.html" class="menu-item">Nonaktifkan ID Pekerja</a>
+        <a href="admin-data-aktivitas.html" class="menu-item">Data Aktifitas</a>
+        <div class="menu-category">Akun</div>
+        <a href="admin-akun.html" class="menu-item">Akun Admin</a>
+        <a href="login-admin.html" class="logout-btn">Logout</a>
+    </aside>
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-links">
+                <a href="#" class="active">Pekerja</a>
+                <a href="#">Dashboard Vendor</a>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-bell"></i>
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+            </div>
+        </header>
+        <div class="dashboard-body">
+            <h2 class="page-title">Takeout Pekerja</h2>
+            <p class="page-desc">Lakukan Pengeluaran Pekerja, Jika tidak mematuhi Peraturan dan SOP yang ada.</p>
+            <div class="form-container">
+                <form>
+                    <div class="form-group"><label>Tanggal</label><input type="text" class="form-control" placeholder="Masukkan Tanggal"></div>
+                    <div class="form-group"><label>Shift</label>
+                        <select class="form-control"><option value="">Pilih Shift</option><option>Shift 1</option><option>Shift 2</option></select>
+                    </div>
+                    <div class="form-group"><label>Agensi</label>
+                        <select class="form-control"><option value="">Pilih Agensi</option><option>Vendor A</option><option>Vendor B</option></select>
+                    </div>
+                    <div class="form-group"><label>ID Pekerja</label><input type="text" class="form-control" placeholder="Masukkan ID Pekerja"></div>
+                    <div class="form-group"><label>Perihal Takeout</label>
+                        <textarea class="form-control" rows="3" placeholder="Jelaskan alasan takeout..."></textarea>
+                    </div>
+                    <button type="button" class="btn-action">TakeOut</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

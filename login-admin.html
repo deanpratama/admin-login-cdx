@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - CDX Express</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b1e3b; /* Dark Blue Background */
+            --primary-blue: #1e5799;
+            --btn-green: #2e7d32; /* Greenish Teal for Login Button */
+            --text-white: #ffffff;
+            --input-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Logo Area */
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .logo span { color: #ff6600; } /* Orange accent for EXPRESS */
+
+        /* Login Container */
+        .login-container {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .admin-avatar {
+            width: 120px;
+            height: 120px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+        
+        .admin-avatar i {
+            font-size: 60px;
+            color: var(--text-white);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-blue);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .btn-login {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.6);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="logo">CDX <span>EXPRESS</span></div>
+
+    <div class="login-container">
+        <div class="admin-avatar">
+            <!-- Placeholder for Delivery Guy Avatar -->
+            <i class="fas fa-user-shield"></i> 
+        </div>
+        
+        <h2>Login As Admin</h2>
+
+        <form action="admin-verifikasi-id.html">
+            <div class="form-group">
+                <i class="fas fa-id-card"></i>
+                <input type="text" placeholder="ID Admin" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+    </div>
+
+</body>
+</html>

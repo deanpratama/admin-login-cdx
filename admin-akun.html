@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun Pengguna - CDX Express</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --sidebar-bg:#051226; --header-bg:#051226; --main-bg:#0b1e3b; --primary-blue:#1e5799; --text-white:#ffffff; --input-bg:#ffffff; --border-color:#1e5799; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background:var(--main-bg); color:var(--text-white); display:flex; height:100vh; overflow:hidden; }
+        .sidebar { width:250px; background:var(--sidebar-bg); display:flex; flex-direction:column; border-right:1px solid rgba(255,255,255,0.1); }
+        .sidebar-header { padding:20px; font-size:20px; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .sidebar-header span { color:#ff6600; }
+        .menu-category { padding:15px 20px 5px; font-size:12px; text-transform:uppercase; color:rgba(255,255,255,0.5); font-weight:bold; }
+        .menu-item { padding:12px 20px; color:var(--text-white); text-decoration:none; display:block; transition:0.2s; font-size:14px; border-left:3px solid transparent; }
+        .menu-item:hover, .menu-item.active { background:rgba(255,255,255,0.05); border-left-color:var(--primary-blue); }
+        .logout-btn { margin-top:auto; background:#d32f2f; color:white; text-align:center; padding:10px; text-decoration:none; font-weight:bold; }
+        .main-content { flex:1; display:flex; flex-direction:column; }
+        .top-header { height:70px; background:var(--header-bg); display:flex; justify-content:space-between; align-items:center; padding:0 30px; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .header-links a { color:rgba(255,255,255,0.7); text-decoration:none; margin-right:20px; font-weight:500; }
+        .header-links a.active { color:white; font-weight:bold; }
+        .header-icons { display:flex; align-items:center; gap:20px; }
+        .header-icons i { font-size:20px; cursor:pointer; }
+        .user-avatar { width:40px; height:40px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; justify-content:center; align-items:center; }
+        .dashboard-body { padding:30px; overflow-y:auto; flex:1; display:flex; align-items:center; justify-content:center; }
+        .page-title { text-align:center; margin-bottom:30px; font-size:28px; font-weight:600; }
+        .profile-card { background:var(--input-bg); color:#333; padding:30px; border-radius:15px; width:100%; max-width:450px; box-shadow:0 8px 25px rgba(0,0,0,0.3); }
+        .profile-header { display:flex; align-items:center; gap:20px; margin-bottom:20px; padding-bottom:15px; border-bottom:2px solid #eee; }
+        .profile-icon { width:70px; height:70px; background:var(--primary-blue); border-radius:50%; display:flex; justify-content:center; align-items:center; color:white; font-size:32px; }
+        .profile-name { font-size:20px; font-weight:bold; color:#222; }
+        .profile-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #f0f0f0; }
+        .profile-row:last-child { border-bottom:none; }
+        .profile-label { font-weight:600; color:#555; }
+        .profile-value { font-weight:500; color:#111; text-align:right; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">CDX <span>EXPRESS</span></div>
+        <div class="menu-category">Manajemen</div>
+        <a href="admin-verifikasi-id.html" class="menu-item">Verifikasi ID Pekerja</a>
+        <a href="admin-kebutuhan-plan.html" class="menu-item">Plan Actual</a>
+        <a href="admin-pekerja-vendor.html" class="menu-item">Pekerja Vendor</a>
+        <a href="admin-buffer.html" class="menu-item">Buffer Pekerja Vendor</a>
+        <a href="admin-takeout.html" class="menu-item">Take Out Pekerja</a>
+        <a href="admin-nonaktifkan.html" class="menu-item">Nonaktifkan ID Pekerja</a>
+        <a href="admin-data-aktivitas.html" class="menu-item">Data Aktifitas</a>
+        <div class="menu-category">Akun</div>
+        <a href="#" class="menu-item active">Akun Admin</a>
+        <a href="login-admin.html" class="logout-btn">Logout</a>
+    </aside>
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-links">
+                <a href="#" class="active">Pekerja</a>
+                <a href="#">Dashboard Vendor</a>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-bell"></i>
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+            </div>
+        </header>
+        <div class="dashboard-body">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-icon"><i class="fas fa-user"></i></div>
+                    <div>
+                        <div class="profile-name">Admin - YOS Sudarso</div>
+                        <div style="color:#666; font-size:14px;">Staff Administrator</div>
+                    </div>
+                </div>
+                <div class="profile-row"><span class="profile-label">ID</span><span class="profile-value">ADM0056</span></div>
+                <div class="profile-row"><span class="profile-label">Nama</span><span class="profile-value">Reho</span></div>
+                <div class="profile-row"><span class="profile-label">Lokasi</span><span class="profile-value">Yos Sudarso</span></div>
+                <div class="profile-row"><span class="profile-label">Jabatan</span><span class="profile-value">Staff Admin</span></div>
+                <div class="profile-row"><span class="profile-label">Shift</span><span class="profile-value">2 (08.00 - 16.00)</span></div>
+                <div class="profile-row"><span class="profile-label">Status</span><span class="profile-value" style="color:green; font-weight:bold;">Aktif</span></div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

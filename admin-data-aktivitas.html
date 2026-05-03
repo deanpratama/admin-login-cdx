@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Aktivitas - CDX Express</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --sidebar-bg:#051226; --header-bg:#051226; --main-bg:#0b1e3b; --primary-blue:#1e5799; --text-white:#ffffff; --input-bg:#ffffff; --border-color:#1e5799; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background:var(--main-bg); color:var(--text-white); display:flex; height:100vh; overflow:hidden; }
+        .sidebar { width:250px; background:var(--sidebar-bg); display:flex; flex-direction:column; border-right:1px solid rgba(255,255,255,0.1); }
+        .sidebar-header { padding:20px; font-size:20px; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .sidebar-header span { color:#ff6600; }
+        .menu-category { padding:15px 20px 5px; font-size:12px; text-transform:uppercase; color:rgba(255,255,255,0.5); font-weight:bold; }
+        .menu-item { padding:12px 20px; color:var(--text-white); text-decoration:none; display:block; transition:0.2s; font-size:14px; border-left:3px solid transparent; }
+        .menu-item:hover, .menu-item.active { background:rgba(255,255,255,0.05); border-left-color:var(--primary-blue); }
+        .logout-btn { margin-top:auto; background:#d32f2f; color:white; text-align:center; padding:10px; text-decoration:none; font-weight:bold; }
+        .main-content { flex:1; display:flex; flex-direction:column; }
+        .top-header { height:70px; background:var(--header-bg); display:flex; justify-content:space-between; align-items:center; padding:0 30px; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .header-links a { color:rgba(255,255,255,0.7); text-decoration:none; margin-right:20px; font-weight:500; }
+        .header-links a.active { color:white; font-weight:bold; }
+        .header-icons { display:flex; align-items:center; gap:20px; }
+        .header-icons i { font-size:20px; cursor:pointer; }
+        .user-avatar { width:40px; height:40px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; justify-content:center; align-items:center; }
+        .dashboard-body { padding:30px; overflow-y:auto; flex:1; }
+        .page-title { text-align:center; margin-bottom:10px; font-size:24px; }
+        .search-bar { display:flex; gap:15px; max-width:600px; margin:0 auto 30px; }
+        .search-bar input, .search-bar select { padding:10px 15px; border-radius:25px; border:1px solid var(--border-color); background:var(--input-bg); color:#333; outline:none; }
+        .search-bar input { flex:1; }
+        table { width:100%; border-collapse:collapse; background:rgba(255,255,255,0.05); border-radius:10px; overflow:hidden; }
+        th, td { padding:12px 15px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.1); font-size:14px; }
+        th { background:rgba(30,87,153,0.3); font-weight:600; }
+        .pagination { display:flex; justify-content:center; gap:10px; margin-top:20px; }
+        .pagination button { background:rgba(255,255,255,0.1); color:white; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; }
+        .pagination button.active { background:var(--primary-blue); }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">CDX <span>EXPRESS</span></div>
+        <div class="menu-category">Manajemen</div>
+        <a href="admin-verifikasi-id.html" class="menu-item">Verifikasi ID Pekerja</a>
+        <a href="admin-kebutuhan-plan.html" class="menu-item">Plan Actual</a>
+        <a href="admin-pekerja-vendor.html" class="menu-item">Pekerja Vendor</a>
+        <a href="admin-buffer.html" class="menu-item">Buffer Pekerja Vendor</a>
+        <a href="admin-takeout.html" class="menu-item">Take Out Pekerja</a>
+        <a href="admin-nonaktifkan.html" class="menu-item">Nonaktifkan ID Pekerja</a>
+        <a href="admin-data-aktivitas.html" class="menu-item active">Data Aktifitas</a>
+        <div class="menu-category">Akun</div>
+        <a href="admin-akun.html" class="menu-item">Akun Admin</a>
+        <a href="login-admin.html" class="logout-btn">Logout</a>
+    </aside>
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-links">
+                <a href="#" class="active">Pekerja</a>
+                <a href="#">Dashboard Vendor</a>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-bell"></i>
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+            </div>
+        </header>
+        <div class="dashboard-body">
+            <h2 class="page-title">Data Pekerja Gudang - Yos Sudarso</h2>
+            <div class="search-bar">
+                <input type="text" placeholder="Cari ID atau Nama">
+                <select><option>Semua</option><option>Active</option><option>Inactive</option></select>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Tanggal</th><th>Shift</th><th>ID</th><th>Nama</th><th>Departemen</th><th>Agansi</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>01-05-2026</td><td>2 (08-16)</td><td>Ads1704</td><td>Ardi Hidaya</td><td>Helper Operator</td><td>Worker - MYR</td></tr>
+                    <tr><td>01-05-2026</td><td>2 (08-16)</td><td>Ads1704</td><td>Ardi Hidaya</td><td>Helper Operator</td><td>Worker - MYR</td></tr>
+                    <tr><td>01-05-2026</td><td>2 (08-16)</td><td>Ads1704</td><td>Ardi Hidaya</td><td>Helper Operator</td><td>Worker - MYR</td></tr>
+                    <tr><td>01-05-2026</td><td>2 (08-16)</td><td>Ads1704</td><td>Ardi Hidaya</td><td>Helper Operator</td><td>Worker - MYR</td></tr>
+                </tbody>
+            </table>
+            <div class="pagination">
+                <button>&lt;</button>
+                <button class="active">1</button>
+                <button>&gt;</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
